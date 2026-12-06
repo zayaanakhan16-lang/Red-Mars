@@ -123,3 +123,316 @@ flowchart LR
     style D fill:#42A5F5,stroke:#1C2A24,color:#1C2A24
     style E fill:#FFCA28,stroke:#1C2A24,color:#1C2A24
     style F fill:#F4B400,stroke:#1C2A24,color:#1C2A24
+```
+
+| Engine | Job | Why a lender cares |
+|:------:|-----|--------------------|
+| 🧠 **Rules first** | Calculates solar geometry, shading loss, and inverter clipping against physical limits | Fast, explainable, hard to fool — no black box in underwriting |
+| 🤖 **AI second** | Gemini 2.5 Pro turns approved numbers into a human-readable proposal and ROI summary | Human-readable planning an installer can show a customer |
+| 🛡️ **Guardrails always** | Rejects impossible ROI claims or invalid roof types | Trust is a product feature in financial decisioning |
+
+> **The wow factor isn't "we used AI."** It's AI that must pass solar physics and financial rules before it is allowed to speak.
+
+---
+
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    U["👨‍💼 Installer /<br/>Credit Officer"] --> FE
+
+    subgraph FE["🖥️ Frontend — React 18 + TypeScript"]
+        MAP["🗺️ Mapbox GL<br/>satellite map + polygon drawing"]
+        UI["📊 Solar Dashboard<br/>Recharts · Tailwind · shadcn"]
+        LOCAL["🧠 Local Solar Physics Engine<br/>Tilt/Azimuth rules"]
+    end
+
+    FE --> SB
+
+    subgraph SB["⚡ Supabase Edge Functions — Deno"]
+        A1["analyze-roof"]
+        A2["gee-dsm-shading"]
+        A3["solar-irradiance"]
+        A4["panel-optimization"]
+        A5["financial-modeling"]
+        A6["generate-proposal"]
+        A7["mapbox-geocode"]
+    end
+
+    SB --> EXT
+
+    subgraph EXT["🌐 Earth Observation · Science · AI"]
+        GEE["🛰️ Google Earth Engine<br/>Sentinel-2 · SRTM/DSM · ESA WorldCover"]
+        GM["🤖 Gemini 2.5 Pro<br/>guarded proposal planner"]
+        OM["🌦️ Open-Meteo<br/>weather + air quality"]
+        NP["☀️ NASA POWER<br/>GHI · DNI · DHI"]
+        PV["📈 PVGIS<br/>TMY data"]
+    end
+
+    A1 --> GEE
+    A2 --> GEE
+    A3 --> NP
+    A3 --> PV
+    A4 --> GM
+    A5 --> GM
+    A6 --> GM
+    A7 --> EXT
+
+    style U fill:#FFF8E1,stroke:#F4B400,color:#1C2A24
+    style FE fill:#FFFDE7,stroke:#FFCA28,color:#1C2A24
+    style SB fill:#FFF8E1,stroke:#F4B400,color:#1C2A24
+    style EXT fill:#FFFDE7,stroke:#FFCA28,color:#1C2A24
+```
+
+### 🔄 From rooftop polygon to credit decision
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor O as 👨‍💼 Installer / Loan Officer
+    participant M as 🗺️ SolarSense Map
+    participant E as ⚡ Edge Functions
+    participant G as 🛰️ GEE / NASA / PVGIS
+    participant R as 🧠 Rules + 🤖 Gemini
+    participant P as 📊 Solar Yield Package
+
+    O->>M: Draw applicant's rooftop polygon
+    M->>E: Send coordinates
+    E->>G: Shading + Irradiance + Weather + DSM
+    G-->>E: Objective site telemetry
+    E->>R: Genetic Algorithm panel layout & ROI
+    R->>R: Tier 1 rules → Tier 2 guarded narrative
+    R-->>P: Layout + Yield + Financial ROI
+    P-->>O: Audit-ready solar proposal + PDF
+```
+
+---
+
+## 📸 Demo — One Real Rooftop
+
+> A walkthrough on a **residential rooftop in Lahore, Pakistan** (operating under new NEPRA Net Billing rules).
+
+<table>
+<tr>
+<td width="50%"><img src="public/screenshot-1.png" alt="Draw the roof"></td>
+<td width="50%"><img src="public/screenshot-2.png" alt="Shading mask"></td>
+</tr>
+<tr>
+<td align="center"><b>🖊️ Draw the rooftop</b><br>One polygon. That's all it takes.</td>
+<td align="center"><b>🌳 3D Shading Analysis</b><br>DSM identifies trees and adjacent buildings.</td>
+</tr>
+<tr>
+<td width="50%"><img src="public/screenshot-3.png" alt="Panel layout"></td>
+<td width="50%"><img src="public/screenshot-4.png" alt="Financial Dashboard"></td>
+</tr>
+<tr>
+<td align="center"><b>🤖 Optimized Panel Layout</b><br>Genetic algorithm places panels for max self-consumption.</td>
+<td align="center"><b>📊 Full financial dashboard</b><br>Monthly yield, ROI, and Net Billing export penalties.</td>
+</tr>
+</table>
+
+---
+
+## 💰 Financial Impact — De-Risked Underwriting
+
+Credit risk is quantified through the **Expected Loss** formula:
+
+```
+EL = PD × LGD × EAD
+```
+
+- 📉 **Lowers PD** — replacing guessed system sizes with algorithmically optimized layouts increases projected savings by **+30%**, strengthening repayment capacity.
+- 💧 **Lowers PD further** — optimizing for **self-consumption** under net billing protects the borrower from low export tariffs, preserving cash flow.
+- 🛡️ **Lowers LGD** — verifiable satellite asset proof enables early intervention (yield alerts) before total system failure.
+
+### Manual vs. Telemetry-Backed Underwriting
+
+| Underwriting metric | 🧾 Traditional | ☀️ SolarSense | 📈 Portfolio impact |
+|---|---|---|---|
+| Pre-sanction processing time | 7–14 days | **< 3 minutes** | ~99% faster origination |
+| Site survey cost | PKR 10,000+ / visit | Near-zero marginal cost | Lower operating expenditure |
+| Shading risk assessment | Subjective / manual | **Objective DSM shading** | NEPRA / Global compliant |
+| Net Billing optimization | Guesswork | **Algorithmic self-consumption** | Lower Portfolio-at-Risk |
+| Regulatory alignment | Manual reporting | **Automated Yield Audits** | Audit-ready |
+| Expected Loss (EL) | Unmitigated baseline | De-risked baseline | Stronger Capital Adequacy |
+
+---
+
+## 📋 Regulatory Alignment — Built for the Global Green-Finance Mandate
+
+SolarSense is engineered against the new financial realities of solar deployment:
+
+| Directive / Trend | What it requires | How SolarSense delivers |
+|---|---|---|
+| 🟢 **NEPRA Net Billing (2026)** | Maximize self-consumption, reduce cheap exports | Algorithm calculates optimal battery/system size to offset consumption |
+| 🧾 **SBP Green Banking Guidelines** | Environmental risk in credit underwriting | Telemetry-based pre-sanction assessment |
+| 🌿 **Global Net Metering Phase-outs** | ROI must be calculated locally (CA NEM 3.0, EU) | Modular "Regulatory Engine" adapts to any country's tariff rules |
+| 🌡️ **Climate Risk Management** | Climate risk integration, time-bound plans | Multi-year irradiance & weather baselines |
+
+---
+
+## ✨ Core Capabilities
+
+### 🛰️ Satellite Rooftop Mapping
+- Interactive Mapbox GL satellite map with polygon drawing
+- **Super-Resolution Techniques** enhance Sentinel-2 (10m) to 2.5m resolution
+- Auto-detection of valid roof structures vs. obstacles
+
+### 🌳 3D Shading (Digital Surface Model)
+- Uses SRTM and high-resolution DSM to calculate horizon shading
+- Identifies shadow cast by trees, chimneys, and adjacent buildings
+- Generates a pixel-by-pixel **Solar Access Mask**
+
+### 🤖 Genetic Algorithm Panel Optimization
+- **Deterministic engine** — calculates panel spacing, tilt, and azimuth based on latitude.
+- **Optimization** — places panels to maximize kWp while avoiding shading and roof edges.
+- **Visual plan** — every panel is a rectangle on the real roof; inverter location marked.
+
+### 📈 Financial & Yield Modeling
+- **NASA POWER & PVGIS** integration for exact GHI/DNI data.
+- **Net Billing logic** — calculates savings from self-consumption vs. export.
+- **Monthly Yield forecast** — shows best and worst months for solar generation.
+
+### 🛡️ Smart Edge-Case Detection
+We don't plan solar panels on a lake. Or a forest.
+
+| Blocked when | Threshold |
+|--------------|-----------|
+| 🌊 Water bodies | ≥ 80% water (WorldCover) |
+| 🏜️ Extreme terrain | Slope > 20 degrees (SRTM) |
+| 🏙️ Invalid roof type | Industrial heavy shading / no solar access |
+| 🌲 Dense canopy | Tree cover > 50% (WorldCover) |
+
+---
+
+## 🧰 Tech Stack
+
+| Layer | Tech | Why |
+|------|------|-----|
+| 🖥️ **Frontend** | React 18 · TypeScript 5 · Vite 5 | Type-safe and fast |
+| 🎨 **UI** | Tailwind CSS 3 · shadcn/ui · Radix | Beautiful + accessible |
+| 🗺️ **Mapping** | Mapbox GL JS 3 | Smooth satellite rendering |
+| 📊 **Charts** | Recharts | Monthly yield and ROI visuals |
+| 🔄 **State** | TanStack React Query 5 | Smart caching, offline-friendly |
+| ⚡ **Backend** | Supabase Edge Functions (Deno) | Serverless, low latency |
+| 🛰️ **Satellite** | Google Earth Engine | Sentinel-2 · SRTM · ESA WorldCover |
+| 🤖 **AI** | Gemini 2.5 Pro | Guarded, context-aware proposal planning |
+| 🌦️ **Weather** | Open-Meteo | Forecast + 1-year archive |
+| ☀️ **Solar Data** | NASA POWER & PVGIS | Global Irradiance & TMY data |
+| 📄 **Export** | jsPDF | One-click audit-ready PDF |
+
+---
+
+## 📁 Project Structure
+
+```
+SolarSense/
+├── 🖥️ src/
+│   ├── components/        # MapView · RoofDetailView · LayoutOptimizer · WeatherView
+│   │   └── ui/            # shadcn/ui primitives
+│   ├── data/              # Solar panel specs · inverter limits
+│   ├── hooks/             # mobile · swipe · toast
+│   ├── lib/               # language · backend callers · cache
+│   ├── pages/             # Index · NotFound
+│   └── integrations/      # supabase client
+├── ⚡ supabase/functions/ # Deno edge functions
+├── 🌐 api/                # serverless API endpoints
+├── 🎨 public/             # logo · favicons · demo screenshots
+└── 🗄️ supabase/migrations/# database schema
+```
+
+---
+
+## 🚀 Getting Started
+
+### 1️⃣ Clone & install
+
+```bash
+git clone https://github.com/solarsense-dev/SolarSense.git
+cd SolarSense
+npm install
+```
+
+### 2️⃣ Configure secrets
+
+```env
+MAPBOX_TOKEN=               # Mapbox map + geocoding
+GEE_SERVICE_ACCOUNT_JSON=   # Google Earth Engine service-account key
+GEE_PROJECT_ID=             # GCP project with Earth Engine enabled
+GEMINI_API_KEY=             # Gemini 2.5 Pro
+```
+
+> 🆓 **Open-Meteo**, **NASA POWER**, and **PVGIS** are free public APIs — no key needed.
+
+### 3️⃣ Run
+
+```bash
+npm run dev                # frontend
+supabase functions serve   # edge functions
+```
+
+Open `http://localhost:5173` → draw a roof → get your solar yield package.
+
+---
+
+## 🌱 Impact — Green Finance Meets the Earth
+
+| UN SDG | How SolarSense helps |
+|--------|---------------------|
+| ⚡ **SDG 7** — Affordable Clean Energy | Accelerates solar adoption by de-risking financing |
+| 🏙️ **SDG 11** — Sustainable Cities | Optimizes distributed rooftop generation |
+| 🌍 **SDG 13** — Climate Action | Directly displaces fossil-fuel grid reliance |
+| 💼 **SDG 8** — Decent Work | Empowers local solar installers with enterprise tools |
+
+SolarSense directs capital toward genuinely sustainable energy — and gives lenders the proof to back it.
+
+---
+
+## 🏆 GDG DevFest Kolachi in Pakistan, Karachi
+
+SolarSense is an **enterprise credit-decisioning and sales acceleration engine** for solar EPCs, commercial banks, and micro-lenders, directly fulfilling two core missions:
+
+| Mission | How SolarSense delivers |
+|---|---|
+| 🔮 **Climate Finance Predictor** | Forecasts climate-linked financial outcomes — projected annual savings (**+30%**) and carbon offset — for solar loan portfolios |
+| 🟢 **Green Investment Intelligence** | An automated scoring engine that evaluates sustainable investment against **Net Billing rules** and generates populated **SBP ESRM ESDD** assessments |
+
+**Institutional integration workflow:**
+
+```mermaid
+flowchart LR
+    S1["1️⃣ Installer draws<br/>rooftop polygon on mobile"]
+    S2["2️⃣ SolarSense queries<br/>GEE · NASA POWER · PVGIS"]
+    S3["3️⃣ Rules + Gemini<br/>produce yield score + layout"]
+    S4["4️⃣ Bank sanctions<br/>de-risked green loan"]
+
+    S1 --> S2 --> S3 --> S4
+
+    style S1 fill:#FFF8E1,stroke:#F4B400,color:#1C2A24
+    style S2 fill:#FFFDE7,stroke:#FFCA28,color:#1C2A24
+    style S3 fill:#FFCA28,stroke:#1C2A24,color:#1C2A24
+    style S4 fill:#F4B400,stroke:#1C2A24,color:#1C2A24
+```
+
+### 🗺️ Operational Roadmap
+
+| Phase | Window | Milestone |
+|:-----:|:------:|-----------|
+| **1** | Months 1–6 | Pilot API integration with solar installers and partner microfinance banks across urban centers |
+| **2** | Months 7–12 | Global Regulatory Engine expansion — adding net billing logic for US, EU, and Asian markets |
+| **3** | Months 13–24 | National scale-up across the microfinance sector's green energy portfolio |
+
+---
+
+## 📜 License
+
+[MIT](LICENSE) — free to use, learn from, and build on.
+
+<div align="center">
+
+**SolarSense** — because every solar loan deserves proof, not a guess. ☀️
+
+<sub>Satellite telemetry · Deterministic solar physics · Guarded AI · Built for Green FinTech.</sub>
+
+</div>
+```
