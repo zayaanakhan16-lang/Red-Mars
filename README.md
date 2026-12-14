@@ -1,4 +1,3 @@
-```markdown
 <div align="center">
 
 <img src="StockSense-Main/public/stocksense-logo.png" alt="StockSense" width="160" height="160">
@@ -514,4 +513,3 @@ flowchart LR
 <sub>Satellite telemetry · 5-layer herd fusion · Guarded Groq AI · Built for Global Green FinTech.</sub>
 
 </div>
-```
