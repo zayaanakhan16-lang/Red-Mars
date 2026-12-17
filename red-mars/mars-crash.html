@@ -1054,6 +1054,15 @@
 
   #dbg{position:fixed;left:10px;bottom:10px;z-index:55;display:none;max-width:min(420px,calc(100vw - 20px));padding:10px 12px;border:1px solid rgba(77,225,255,.45);border-radius:8px;background:rgba(5,8,14,.9);color:#bfefff;font:10px/1.55 var(--mono);letter-spacing:.6px;white-space:pre-wrap;pointer-events:none;box-shadow:0 8px 30px rgba(0,0,0,.5)}
   #dbg.on{display:block}#dbg b{color:#4de1ff}
+
+  /* GitHub source pill on the website home page */
+  #siteNav .siteGh{display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border-radius:8px;border:1px solid rgba(143,216,255,.28);background:rgba(8,12,20,.68);color:#cfe9ff;text-decoration:none;font:600 10px var(--mono);letter-spacing:1.6px;text-transform:uppercase;transition:border-color .15s,background .15s,color .15s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  #siteNav .siteGh:hover{border-color:#4de1ff;background:rgba(12,24,36,.88);color:#fff}
+  #siteNav .siteGh svg{width:15px;height:15px;flex:none}
+  #siteFoot .siteGhFoot{display:inline-flex;align-items:center;gap:6px;color:#8fd8ff;text-decoration:none;font:600 10px var(--mono);letter-spacing:1.4px;text-transform:uppercase;margin-left:14px}
+  #siteFoot .siteGhFoot:hover{color:#fff}
+  #siteFoot .siteGhFoot svg{width:14px;height:14px}
+  @media(max-width:720px){#siteNav .siteGh{padding:8px;}#siteNav .siteGh span{display:none}#siteFoot .siteGhFoot{margin-left:0}}
 </style>
 </head>
 <body>
@@ -1088,6 +1097,7 @@
       </div>
       <!-- the game itself, one press from anywhere on the page: opens in its own tab like the Play section's button -->
       <button id="navPlay" title="Open the game in a new tab"><svg class="icon sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.6v14.8L19 12z" fill="currentColor"/></svg> Play now</button>
+      <a class="siteGh" href="https://github.com/zayaanakhan16-lang/Red-Mars" target="_blank" rel="noopener noreferrer" aria-label="View RED MARS source code on GitHub" title="View Code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>Code</span></a>
     </div>
   </nav>
 
@@ -1503,7 +1513,7 @@
 
   </div>
 
-  <footer id="siteFoot"><span class="fl"><img class="patch" src="red-mars-logo.png" alt="" onerror="this.remove()">RED MARS</span><span class="fr">SUPARCO MARS-1 · one page, no engine<small>a SUPARCO mission story</small></span></footer>
+  <footer id="siteFoot"><span class="fl"><img class="patch" src="red-mars-logo.png" alt="" onerror="this.remove()">RED MARS</span><a class="siteGhFoot" href="https://github.com/zayaanakhan16-lang/Red-Mars" target="_blank" rel="noopener noreferrer" aria-label="View RED MARS source code on GitHub"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg> View Code on GitHub</a><span class="fr">SUPARCO MARS-1 · one page, no engine<small>a SUPARCO mission story</small></span></footer>
 </div>
 
 <canvas id="three"></canvas>
