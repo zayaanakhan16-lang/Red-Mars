@@ -1,0 +1,11 @@
+import puppeteer from 'puppeteer-core';
+const b=await puppeteer.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox','--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
+const p=await b.newPage(); await p.setViewport({width:1440,height:900});
+const errs=[]; p.on('pageerror',e=>errs.push('PAGE '+String(e))); p.on('console',m=>{if(m.type()==='error') errs.push('CONSOLE '+m.text())});
+await p.goto('http://localhost:12001/red-mars/mars-crash.html#game',{waitUntil:'networkidle0',timeout:120000});
+await new Promise(r=>setTimeout(r,3000));
+console.log('body', (await p.evaluate(()=>document.body.innerText)).slice(0,400));
+console.log('logo', await p.evaluate(()=>{const i=document.querySelector('.tPatch'); return i?{src:i.getAttribute('src'),w:i.naturalWidth,h:i.naturalHeight}:null}));
+console.log('errors', errs.slice(0,8));
+await p.screenshot({path:'/tmp/redmars-logo-title.png'});
+await b.close();

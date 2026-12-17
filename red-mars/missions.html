@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARS-1 · Mission Select · SUPARCO</title>
+<link rel="icon" href="red-mars-logo.png">
+<style>
+  :root{--bg:#05050f;--panel:#120a24;--rust:#c1440e;--amber:#ff6b35;--sand:#ffb37a;--cyan:#00f0ff;--green:#4ade80;--red:#ff2d2d;--cream:#fff3e4;--mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--sans:system-ui,-apple-system,'Segoe UI',sans-serif}
+  *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#2a1010 0,#05050f 55%);color:var(--cream);font-family:var(--sans);min-height:100vh}
+  .bar{display:flex;align-items:center;gap:14px;padding:16px clamp(16px,4vw,48px);border-bottom:1px solid rgba(255,179,122,.16);position:sticky;top:0;background:rgba(5,5,15,.88);backdrop-filter:blur(12px);z-index:5}
+  .bar img{width:46px;height:46px;border-radius:50%;box-shadow:0 0 0 1px rgba(255,179,122,.3)}.bar b{font:700 14px var(--mono);letter-spacing:4px}.bar span{font:600 9px var(--mono);letter-spacing:2px;color:var(--sand);margin-left:auto}.bar a{color:var(--sand);text-decoration:none;font:600 10px var(--mono);letter-spacing:2px;border:1px solid rgba(255,179,122,.3);padding:10px 14px;border-radius:8px}.bar a:hover{background:rgba(255,107,53,.16);color:#fff}
+  main{max-width:1180px;margin:0 auto;padding:clamp(34px,6vw,72px) clamp(16px,4vw,40px) 80px}
+  .eyebrow{font:600 10px var(--mono);letter-spacing:4px;color:var(--cyan)}h1{font:800 clamp(44px,8vw,94px)/.92 var(--sans);letter-spacing:-2px;margin:10px 0 8px}h1 em{font-style:normal;color:var(--amber)}
+  .lede{max-width:720px;font-size:clamp(16px,2vw,19px);line-height:1.65;color:#e3d3c3;margin:0 0 12px}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 18px;font:600 10px var(--mono);letter-spacing:2px;color:#bda993;margin:18px 0 34px}
+  .meta b{color:var(--green)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+  .card{position:relative;display:flex;flex-direction:column;gap:8px;min-height:184px;padding:18px;border:1px solid rgba(255,179,122,.16);border-radius:12px;background:linear-gradient(160deg,rgba(255,107,53,.08),rgba(18,10,36,.9) 58%);text-decoration:none;color:inherit;transition:transform .18s,border-color .18s,background .18s}
+  .card:hover{transform:translateY(-4px);border-color:rgba(255,179,122,.5);background:linear-gradient(160deg,rgba(255,107,53,.2),rgba(18,10,36,.94) 58%)}
+  .card .n{font:800 40px/.8 var(--mono);color:var(--amber);opacity:.9}.card .k{font:700 12px var(--mono);letter-spacing:2px;color:var(--cyan)}.card h2{font:700 17px/1.15 var(--sans);margin:0}.card p{font:400 13px/1.5 var(--sans);color:#c9b6a4;margin:0}.card .go{margin-top:auto;font:700 10px var(--mono);letter-spacing:2px;color:var(--green)}
+  .card:nth-child(3n+1){--amber:#ffb37a}.note{margin-top:28px;padding:14px 16px;border-left:3px solid var(--cyan);background:rgba(0,240,255,.06);font:400 13px/1.6 var(--sans);color:#cfe9ff}
+  footer{padding:0 clamp(16px,4vw,48px) 40px;color:#8f7c6d;font:500 10px var(--mono);letter-spacing:1.5px}
+
+  .crew{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:0 0 34px;padding:12px;border:1px solid rgba(74,222,128,.18);border-radius:12px;background:rgba(74,222,128,.04)}
+  .crew div{padding:8px;border-left:2px solid rgba(255,179,122,.3)}.crew b{display:block;font:700 10px var(--mono);letter-spacing:1.5px;color:#fff3e4}.crew span{display:block;font:600 8px var(--mono);letter-spacing:1.5px;color:var(--sand);margin-top:4px}.crew i{display:block;font:500 9px/1.4 var(--sans);font-style:normal;color:#a9c9b1;margin-top:4px}.crew .surf{border-left-color:var(--green)}.crew .surf span{color:var(--green)}
+  @media(max-width:900px){.crew{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.crew{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.grid{grid-template-columns:1fr}.bar span{display:none}.bar a{padding:9px 10px}.card{min-height:0}}
+</style>
+</head>
+<body>
+<header class="bar"><img src="red-mars-logo.png" alt="RED MARS mission patch"><b>RED MARS</b><span>SUPARCO · MARS-1 · ISLAMABAD</span><a href="mars-crash.html">STORY SITE</a><a href="mars-crash.html#game">PLAY FROM START</a></header>
+<main>
+  <div class="eyebrow">SUPARCO CREWED MARS PROGRAMME · MISSION SELECT</div>
+  <h1>PLAY ANY<br><em>MISSION.</em></h1>
+  <p class="lede">Twelve phases of the <b>SUPARCO MARS-1</b> story. Pick a mission below to jump straight in — no need to finish the previous one. Each link opens the live game at that phase.</p>
+  <div class="meta"><span>LAUNCH <b>THAR DESERT</b></span><span>CREW <b>06</b></span><span>TRANSIT <b>180 DAYS</b></span><span>TARGET <b>MARS</b></span></div>
+  <div class="crew" aria-label="SUPARCO MARS-1 crew manifest">
+    <div class="surf"><b>AYAAN KHAN</b><span>MARS SURFACE</span><i>Stranded · player</i></div>
+    <div><b>AYESHA</b><span>PAKSAT · PILOT</span><i>Orbit · finale</i></div>
+    <div><b>RAZA</b><span>PAKSAT · COMMAND</span><i>Orbit · comms</i></div>
+    <div><b>HAMZA</b><span>PAKSAT · MEDICAL</span><i>Orbit · finale</i></div>
+    <div><b>SANA</b><span>PAKSAT · SCIENCE</span><i>Orbit · finale</i></div>
+    <div><b>BILAL</b><span>PAKSAT · ENGINEER</span><i>Orbit · finale</i></div>
+  </div>
+  <section class="grid">
+    <a class="card" href="mars-crash.html#game=0"><div class="n">01</div><div class="k">DESCENT</div><h2>Crash Landing</h2><p>Bring the lander down through the thin atmosphere. Green pad, soft touchdown.</p><div class="go">PLAY MISSION →</div></a>
+    <a class="card" href="mars-crash.html#game=1"><div class="n">02</div><div class="k">SURFACE</div><h2>Cross the Canyon</h2><p>Abandon the wreck and cross the mesas on foot before the oxygen runs out.</p><div class="go">PLAY MISSION →</div></a>
+    <a class="card" href="mars-crash.html#game=2"><div class="n">03</div><div class="k">HABITAT</div><h2>The Farm</h2><p>Establish the base, mix the soil and grow the first potatoes on Mars.</p><div class="go">PLAY MISSION →</div></a>
+    <a class="card" href="mars-crash.html#game=3"><div class="n">04</div><div class="k">ROVER</div><h2>Race to Comms</h2><p>Repair the rover and run eight gates against the clock to reach the tower.</p><div class="go">PLAY MISSION →</div></a>
+    <a class="card" href="mars-crash.html#game=4"><div class="n">05</div><div class="k">ISLAMABAD</div><h2>Mission Control</h2><p>Load the crates, fuel the rocket, choose the parts and launch from Pakistan.</p><div class="go">PLAY MISSION →</div></a>
+    <a class="card" href="mars-crash.html#game=5"><div class="n">06</div><div class="k">APPEAL</div><h2>Director General</h2><p>Make the case in Islamabad. Four questions stand between Ayaan and rescue.</p><div class="go">PLAY MISSION →</div></a>
+    <a class="card" href="mars-crash.html#game=6"><div class="n">07</div><div class="k">FLIGHT PREP</div><h2>Build the Second Rocket</h2><p>Two minutes of red lights, coolant loops and hull seals.</p><div class="go">PLAY MISSION →</div></a>
+    <a class="card" href="mars-crash.html#game=7"><div class="n">08</div><div class="k">ASTEROID RUN</div><h2>Fly to Mars</h2><p>Shoot or dodge the asteroid field on the supply run.</p><div class="go">PLAY MISSION →</div></a>
+    <a class="card" href="mars-crash.html#game=8"><div class="n">09</div><div class="k">RESCUE</div><h2>Cross to the Ship</h2><p>The canyon again — this time with the crew waiting on the other side.</p><div class="go">PLAY MISSION →</div></a>
+    <a class="card" href="mars-crash.html#game=9"><div class="n">10</div><div class="k">ASCENT</div><h2>Strip the Ship</h2><p>Shed mass, keep the trim, and make the ascent vehicle light enough to fly.</p><div class="go">PLAY MISSION →</div></a>
+    <a class="card" href="mars-crash.html#game=10"><div class="n">11</div><div class="k">LAUNCH</div><h2>Lift Off from Mars</h2><p>Sixteen seconds off the surface. Every kilogram counts.</p><div class="go">PLAY MISSION →</div></a>
+    <a class="card" href="mars-crash.html#game=11"><div class="n">12</div><div class="k">RENDEZVOUS</div><h2>EVA to PAKSAT</h2><p>A tether, a handrail and the last crossing to the waiting orbiter.</p><div class="go">PLAY MISSION →</div></a>
+  </section>
+  <p class="note"><b>Tip:</b> mission links start that phase directly, so you can see every scene without replaying the whole run. To experience the story in order, use <a href="mars-crash.html#game" style="color:#8fd8ff">PLAY FROM START</a>. On a phone, hold the device sideways.</p>
+</main>
+<footer>RED MARS · SUPARCO EDITION · ISLAMABAD MISSION CONTROL · PAKSAT</footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+import puppeteer from 'puppeteer-core';
+const b=await puppeteer.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox','--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
+const p=await b.newPage(); await p.setViewport({width:1440,height:900});
+const errs=[]; p.on('pageerror',e=>errs.push('PAGE '+String(e))); p.on('console',m=>{if(m.type()==='error') errs.push('CONSOLE '+m.text())});
+p.on('response',r=>{if(r.status()>=400 && !r.url().includes('favicon')) errs.push('HTTP '+r.status()+' '+r.url().slice(0,140))});
+await p.goto('http://localhost:12001/red-mars/mars-crash.html#game',{waitUntil:'networkidle0',timeout:120000});
+await new Promise(r=>setTimeout(r,3000));
+console.log('title',await p.title());
+console.log('body', (await p.evaluate(()=>document.body.innerText)).slice(0,500));
+console.log('errors', errs.slice(0,10));
+await p.screenshot({path:'/tmp/redmars-full-title.png'});
+await p.evaluate(()=>document.getElementById('startBtn').click());
+await new Promise(r=>setTimeout(r,8000));
+console.log('hud', await p.evaluate(()=>document.getElementById('hud')?.innerText?.slice(0,300)));
+console.log('errors2', errs.slice(0,10));
+await p.screenshot({path:'/tmp/redmars-full-start.png'});
+await b.close();

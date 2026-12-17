@@ -1,0 +1,16 @@
+import puppeteer from 'puppeteer-core';
+const b=await puppeteer.launch({executablePath:'/usr/bin/chromium',headless:true,args:['--no-sandbox','--enable-webgl','--use-gl=angle','--use-angle=swiftshader','--ignore-gpu-blocklist','--disable-dev-shm-usage']});
+const p=await b.newPage(); await p.setViewport({width:1440,height:900});
+const errs=[]; p.on('pageerror',e=>errs.push('PAGE '+String(e))); p.on('console',m=>{if(m.type()==='error') errs.push('CONSOLE '+m.text())});
+await p.goto('http://localhost:12001/red-mars/mars-crash.html#game',{waitUntil:'networkidle0',timeout:120000});
+await new Promise(r=>setTimeout(r,2500));
+console.log('title', await p.evaluate(()=>({title:document.title,ach:document.body.innerText.match(/ACHIEVEMENTS[^\n]*/)?.[0],gh:document.querySelector('#msg .ghlink')?.href})));
+await p.keyboard.press('F3'); await new Promise(r=>setTimeout(r,700));
+console.log('debug', await p.evaluate(()=>({on:document.getElementById('dbg').classList.contains('on'),text:document.getElementById('dbg').innerText.slice(0,220)})));
+await p.keyboard.press('F3');
+await p.evaluate(()=>document.getElementById('startBtn').click());
+await new Promise(r=>setTimeout(r,1200)); await p.evaluate(()=>document.getElementById('proSkip').click());
+await new Promise(r=>setTimeout(r,2200)); await p.keyboard.press('Escape'); await new Promise(r=>setTimeout(r,600));
+console.log('pause', await p.evaluate(()=>({visible:document.getElementById('pauseMenu')?.classList.contains('on'),gh:document.querySelector('#pauseMenu .ghlink')?.href})));
+console.log('errors', errs.slice(0,8));
+await b.close();

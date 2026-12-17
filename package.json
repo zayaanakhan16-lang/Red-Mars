@@ -1,0 +1,15 @@
+{
+  "name": "red-mars",
+  "version": "1.0.0",
+  "private": true,
+  "description": "RED MARS — a SUPARCO Mars survival game. Static, no build step.",
+  "type": "module",
+  "scripts": {
+    "dev": "python3 -m http.server 8080",
+    "start": "python3 -m http.server 8080",
+    "test": "node tests/full_redmars_final.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^26.1.0"
+  }
+}
