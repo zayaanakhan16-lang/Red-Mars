@@ -7,7 +7,7 @@
 **SenPi Science Chingari · Vibe Coding · Grades 9–11**  
 Built with **Three.js**, **WebGL**, **Canvas 2D**, and **OpenHands**.
 
-[![SenPi Science Chingari](https://img.shields.io/badge/SenPi_Science_Chingari-Vibe_Coding-FF6B35?style=for-the-badge&labelColor=080C14)](https://github.com/zayaanakhan16-lang/StockSense)
+[![SenPi Science Chingari](https://img.shields.io/badge/SenPi_Science_Chingari-Vibe_Coding-FF6B35?style=for-the-badge&labelColor=080C14)](https://github.com/zayaanakhan16-lang/Red-Mars)
 [![Grades 9–11](https://img.shields.io/badge/Grades-9–11-4DE1FF?style=for-the-badge&labelColor=080C14)](#)
 [![Built with OpenHands](https://img.shields.io/badge/Built_with-OpenHands-8FD8FF?style=for-the-badge&labelColor=080C14)](#how-ai-was-used)
 
@@ -86,7 +86,7 @@ The 3D world uses **Three.js** and **WebGL** with procedural textures, PBR mater
 ## Run it locally
 
 ```bash
-git clone https://github.com/zayaanakhan16-lang/StockSense.git
+git clone https://github.com/zayaanakhan16-lang/Red-Mars.git
 cd StockSense
 python3 -m http.server 8000
 ```
@@ -123,4 +123,4 @@ MIT. See [LICENSE](LICENSE).
 
 ---
 
-**Author:** Zayaan Ahmed Khan · **Mission:** SUPARCO MARS-1 · **Source:** [github.com/zayaanakhan16-lang/StockSense](https://github.com/zayaanakhan16-lang/StockSense)
+**Author:** Zayaan Ahmed Khan · **Mission:** SUPARCO MARS-1 · **Source:** [github.com/zayaanakhan16-lang/Red-Mars](https://github.com/zayaanakhan16-lang/Red-Mars)

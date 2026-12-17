@@ -13,7 +13,7 @@
 | Grade group | 9–11 |
 | Topic | Choose a real planet and explain your life on it — Mars |
 | Author | Zayaan Ahmed Khan |
-| Public code | https://github.com/zayaanakhan16-lang/StockSense |
+| Public code | https://github.com/zayaanakhan16-lang/Red-Mars |
 | Play | https://work-2-mcwdenxunkhdjrbd.prod-runtime.all-hands.dev/red-mars/mars-crash.html#game |
 | Mission select | https://work-2-mcwdenxunkhdjrbd.prod-runtime.all-hands.dev/red-mars/missions.html |
 
@@ -38,4 +38,4 @@
 - Record in Chrome at 1920×1080, 60 fps, browser zoom 100%.
 - Use the mission-select page for quick cuts; use `#game` for the full opening.
 - Keep the HUD readable; avoid recording the debug overlay except for one verification shot.
-- End card: `github.com/zayaanakhan16-lang/StockSense`.
+- End card: `github.com/zayaanakhan16-lang/Red-Mars`.
