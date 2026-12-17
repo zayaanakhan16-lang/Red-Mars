@@ -1,8 +1,8 @@
 # 🚀 RED MARS: A Life on Mars
 
-**Play it:** [work-2-mcwdenxunkhdjrbd.prod-runtime.all-hands.dev/red-mars/mars-crash.html#game](https://work-2-mcwdenxunkhdjrbd.prod-runtime.all-hands.dev/red-mars/mars-crash.html#game)
+**Play it:** [red-mars.vercel.app/red-mars/mars-crash.html#game](https://red-mars.vercel.app/red-mars/mars-crash.html#game)
 
-**Jump to any chapter:** [red-mars/missions.html](https://work-2-mcwdenxunkhdjrbd.prod-runtime.all-hands.dev/red-mars/missions.html)
+**Jump to any chapter:** [red-mars.vercel.app/red-mars/missions.html](https://red-mars.vercel.app/red-mars/missions.html)
 
 **SenPi Science Chingari · Vibe Coding · Grades 9–11**  
 Built with **Three.js**, **WebGL**, **Canvas 2D**, and **OpenHands**.
@@ -111,7 +111,7 @@ Or open `index.html` directly in Chrome or Edge.
 
 A complete, playable browser game: 12 chapters, 20 achievements, 12 suit capsules, a full SUPARCO launch prologue and multiple endings. Progress saves in your browser. All characters, companies and places are original.
 
-The live preview URL above is a session preview. Replace it with your production Vercel or Netlify URL after deploying.
+The live build is deployed on Vercel at **red-mars.vercel.app**.
 
 ## How AI was used
 

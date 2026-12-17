@@ -14,8 +14,8 @@
 | Topic | Choose a real planet and explain your life on it — Mars |
 | Author | Zayaan Ahmed Khan |
 | Public code | https://github.com/zayaanakhan16-lang/Red-Mars |
-| Play | https://work-2-mcwdenxunkhdjrbd.prod-runtime.all-hands.dev/red-mars/mars-crash.html#game |
-| Mission select | https://work-2-mcwdenxunkhdjrbd.prod-runtime.all-hands.dev/red-mars/missions.html |
+| Play | https://red-mars.vercel.app/red-mars/mars-crash.html#game |
+| Mission select | https://red-mars.vercel.app/red-mars/missions.html |
 
 ## 60–90 second demo video shot list
 
